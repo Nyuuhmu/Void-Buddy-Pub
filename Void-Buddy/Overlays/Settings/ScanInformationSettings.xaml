@@ -1,0 +1,117 @@
+﻿<local:SettingsBase x:Class="Void_Buddy.Overlays.Settings.ScanInformationSettings"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Void_Buddy.Overlays.Settings"
+             xmlns:internals="clr-namespace:Void_Buddy.Internals"
+             mc:Ignorable="d" 
+             d:DesignHeight="680" d:DesignWidth="320">
+
+    <UserControl.Resources>
+        <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource SlideToggleButtonStyle}"/>
+
+        <FontFamily x:Key="CenturyGothic">/Resources/Fonts/#Century Gothic</FontFamily>
+        
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="{StaticResource CenturyGothic}"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="{StaticResource CenturyGothic}"/>
+            <Setter Property="Margin" Value="5, 5, 5, 5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="White">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="55"/>
+            <RowDefinition/>
+        </Grid.RowDefinitions>
+
+        <!-- Title -->
+        <StackPanel>
+            <Label Content="Scan Information Settings" FontSize="18" 
+                   Grid.Row="0" VerticalContentAlignment="Center"/>
+
+            <Label Content="Settings apply the next time you start the Overlay" FontSize="10" Foreground="Gray"
+                   Grid.Row="0" Margin="0, -5, 0, 0"/>
+        </StackPanel>
+
+        <!-- Settings Content -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Background="White">
+
+                <Label Content="Window" FontWeight="Bold"/>
+                
+                <!-- Window Scale -->
+                <StackPanel Width="320" Margin="0, 5, 0, 5" HorizontalAlignment="Left" >
+                    <Label Content="Window Scale"/>
+                    <Border Background="#f0f0f0" CornerRadius="3" Height="24" Margin="5, 0, 5, 0">
+                        <StackPanel Orientation="Horizontal">
+                            <Slider Name="sld_windowscale" Width="270"
+                                    Minimum="0.2" Maximum="3" IsSnapToTickEnabled="True" TickFrequency="0.1" 
+                                    VerticalAlignment="Center"  Thumb.DragCompleted="HandleSliderDragCompleted_WindowScale"/>
+                            <Label Width="40" ContentStringFormat="{}{0:0.0x}"
+                                   Content="{Binding ElementName=sld_windowscale, Path=Value, UpdateSourceTrigger=PropertyChanged}" 
+                                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="0, -5, 0, -5"  />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Window Settings Separator -->
+                <Separator Width="300" Background="Transparent" Margin="0, 20, 0, 0"/>
+
+                <Label Content="Overlay" FontWeight="Bold"/>
+                
+                <!-- Display Duration -->
+                <StackPanel Width="320" Margin="0, 5, 0, 5" HorizontalAlignment="Left" ToolTip="How long should the overlay be visible after a successful scan? (0 = always).">
+                    <Label Content="Display Duration"/>
+                    <Border Background="#f0f0f0" CornerRadius="3" Height="24" Margin="5, 0, 5, 0">
+                        <StackPanel Orientation="Horizontal">
+                            <Slider Name="sld_displayduration" Width="270"
+                                    Minimum="0" Maximum="30" IsSnapToTickEnabled="True" TickFrequency="1" 
+                                    VerticalAlignment="Center"  Thumb.DragCompleted="HandleSliderDragCompleted_DisplayDuration"/>
+                            <Label Width="40" ContentStringFormat="{}{0:0s}"
+                                   Content="{Binding ElementName=sld_displayduration, Path=Value, UpdateSourceTrigger=PropertyChanged}" 
+                                   HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Margin="0, -5, 0, -5"  />
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- Highlight Body MinValue -->
+                <StackPanel HorizontalAlignment="Left" Width="320" Margin="0, 5, 0, 5" ToolTip="Minimum value a body needs to have to be additionally highlighted in a different color after a successful scan.">
+                    <Label Content="Body Highlight Minimum Value"/>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="310" Background="#f0f0f0" CornerRadius="3" Margin="5, 0, 5, 0">
+                            <TextBox x:Name="tex_highlightbodyminvalue" Background="Transparent" BorderThickness="0"  
+                                     Width="auto" Padding="5"
+                                     PreviewTextInput="NumericValidation" KeyDown="HandleTextboxInput" LostFocus="HandleTextboxLostFocus_HighlightBodyMinValue"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+                <!-- Highlight Exobiology MinValue -->
+                <StackPanel HorizontalAlignment="Left" Width="320" Margin="0, 5, 0, 5" ToolTip="Minimum value an exobiology object needs to have to be additionally highlighted in a different color after a successful scan.">
+                    <Label Content="Exobiology Highlight Minimum Value"/>
+
+                    <StackPanel Orientation="Horizontal">
+                        <Border Width="310" Background="#f0f0f0" CornerRadius="3" Margin="5, 0, 5, 0">
+                            <TextBox x:Name="tex_highlightexobiologyminvalue" Background="Transparent" BorderThickness="0"  
+                                     Width="auto" Padding="5"
+                                     PreviewTextInput="NumericValidation" KeyDown="HandleTextboxInput" LostFocus="HandleTextboxLostFocus_HighlightExobiologyMinValue"/>
+                        </Border>
+                    </StackPanel>
+                </StackPanel>
+
+            </StackPanel>
+        </ScrollViewer>
+
+    </Grid>
+    
+</local:SettingsBase>

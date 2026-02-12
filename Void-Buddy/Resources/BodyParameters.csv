@@ -1,0 +1,59 @@
+﻿class,classstring,classdisplaystring,basevalue,terraformvalue,landable
+100,O,O Type,1200,0,FALSE
+101,B,B Type,1200,0,FALSE
+102,A,A Type,1200,0,FALSE
+103,F,F Type,1200,0,FALSE
+104,G,G Type,1200,0,FALSE
+105,K,K Type,1200,0,FALSE
+106,M,M Type,1200,0,FALSE
+107,L,L Type,1200,0,FALSE
+108,T,T Type,1200,0,FALSE
+109,Y,Y Type,1200,0,FALSE
+110,TTS,T Tauri,1200,0,FALSE
+111,C,Carbon (C),1200,0,FALSE
+111,CS,Carbon (CS),1200,0,FALSE
+111,CN,Carbon (CN),1200,0,FALSE
+111,CJ,Carbon (CJ),1200,0,FALSE
+111,CH,Carbon (CH),1200,0,FALSE
+111,CHd,Carbon (CHd),1200,0,FALSE
+111,S,S Type,1200,0,FALSE
+111,MS,MS Type,1200,0,FALSE
+112,W,Wolf-Rayet,1200,0,FALSE
+112,WN,Wolf-Rayet (N),1200,0,FALSE
+112,WNC,Wolf-Rayet (NC),1200,0,FALSE
+112,WC,Wolf-Rayet (C),1200,0,FALSE
+112,WO,Wolf-Rayet (WO),1200,0,FALSE
+113,D,White Dwarf (D),14057,0,FALSE
+113,DA,White Dwarf (DA),14057,0,FALSE
+113,DAB,White Dwarf (DAB),14057,0,FALSE
+113,DAO,White Dwarf (DAO),14057,0,FALSE
+113,DAZ,White Dwarf (DAZ),14057,0,FALSE
+113,DAV,White Dwarf (DAV),14057,0,FALSE
+113,DB,White Dwarf (DB),14057,0,FALSE
+113,DBZ,White Dwarf (DBZ),14057,0,FALSE
+113,DBV,White Dwarf (DBV),14057,0,FALSE
+113,DO,White Dwarf (DO),14057,0,FALSE
+113,DOV,White Dwarf (DOV),14057,0,FALSE
+113,DQ,White Dwarf (DQ),14057,0,FALSE
+113,DC,White Dwarf (DC),14057,0,FALSE
+113,DCV,White Dwarf (DCV),14057,0,FALSE
+113,DX,White Dwarf (DX),14057,0,FALSE
+114,N,Neutron,22628,0,FALSE
+114,H,Black Hole,22628,0,FALSE
+201,Ammonia World,Ammonia World,96932,0,FALSE
+202,Earthlike Body,Earthlike Body,64831,116295,FALSE
+203,Water World,Water World,64831,116295,FALSE
+205,High Metal Content Body,High Metal Content Body,9654,100677,TRUE
+207,Icy Body,Icy Body,300,93328,TRUE
+208,Metal Rich Body,Metal Rich Body,21790,105678,TRUE
+209,Rocky Body,Rocky Body,300,93328,TRUE
+211,Rocky Ice Body,Rocky Ice Body,300,93328,TRUE
+212,Sudarsky Class I Gas Giant,Sudarsky Class I Gas Giant,1656,0,FALSE
+213,Sudarsky Class II Gas Giant,Sudarsky Class II Gas Giant,9654,100677,FALSE
+214,Sudarsky Class III Gas Giant,Sudarsky Class III Gas Giant,300,93328,FALSE
+215,Sudarsky Class IV Gas Giant,Sudarsky Class IV Gas Giant,300,93328,FALSE
+216,Sudarsky Class V Gas Giant,Sudarsky Class V Gas Giant,300,93328,FALSE
+217,Gas Giant with Ammonia based Life,Gas Giant with Ammonia based Life,300,93328,FALSE
+218,Gas Giant with Water based Life,Gas Giant with Water based Life,300,93328,FALSE
+219,Helium-rich Gas Giant,Helium-rich Gas Giant,300,93328,FALSE
+220,Water Giant,Water Giant,300,93328,FALSE

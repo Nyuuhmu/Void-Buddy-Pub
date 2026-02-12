@@ -1,0 +1,102 @@
+﻿<local:Overlay x:Class="Void_Buddy.Overlays.ScanInformation"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Void_Buddy.Overlays"
+        xmlns:internals="clr-namespace:Void_Buddy.Internals"
+        mc:Ignorable="d"
+               
+        Title="Scan Information Overlay" 
+        Width="420" Height="117" 
+        ResizeMode="NoResize" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        IsHitTestVisible="False" Topmost="True">
+
+    <local:Overlay.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontFamily" Value="/Resources/Fonts/#Century Gothic"/>
+        </Style>
+
+        <ScaleTransform x:Key="WindowScaleTransform" ScaleX="1" ScaleY="1"/>
+    </local:Overlay.Resources>
+
+    <Grid LayoutTransform="{StaticResource WindowScaleTransform}">
+
+        <Canvas x:Name="Content">
+            
+            <!-- Skew -->
+            <Canvas.RenderTransform>
+                <SkewTransform x:Name="skew" AngleX="0" AngleY="0"/>
+            </Canvas.RenderTransform>
+
+            <!-- Design Fluff -->
+            <Rectangle Fill="{Binding Path=GENERAL_COLOR_ACCENT, Source={x:Static internals:Main.Settings}, FallbackValue=#ff7100}"
+                       Width="400" Height="2" Canvas.Left="10" Canvas.Top="10" />
+
+            <Rectangle Fill="{Binding Path=GENERAL_COLOR_ACCENT, Source={x:Static internals:Main.Settings}, FallbackValue=#ff7100}"
+                       Width="400" Height="2" Canvas.Left="10" Canvas.Top="68" />
+
+            <!-- Body Image -->
+            <Border Width="48" Height="48" Canvas.Left="13" Canvas.Top="16">
+                <Image x:Name="img_body" Source="/Resources/Images/Bodies/placeholderbody.png"/>
+            </Border>
+
+            <!-- Body Class Text -->
+            <Label x:Name="lbl_bodyclass" Content="Body Class" Foreground="WhiteSmoke" FontSize="12"
+                   Width="345" Height="30" Canvas.Left="64" Canvas.Top="12"
+                   HorizontalAlignment="Center" HorizontalContentAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+
+            <!-- Body Name Text -->
+            <Label x:Name="lbl_bodyname" Content="Body Name" Foreground="WhiteSmoke" FontSize="18"
+                   Width="345" Height="40" Canvas.Left="64" Canvas.Top="28"
+                   HorizontalAlignment="Center" HorizontalContentAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+
+            <!-- Exobiology Name Text -->
+            <Label x:Name="lbl_exobiologyname" Content="Exobiology Name" Foreground="WhiteSmoke" FontSize="18"
+                   Width="345" Height="56" Canvas.Left="64" Canvas.Top="12"
+                   HorizontalAlignment="Center" HorizontalContentAlignment="Left" VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+
+            <!-- Star Info Text -->
+            <Border x:Name="bdr_starinfo" Background="WhiteSmoke" CornerRadius="2" 
+                    Width="400" Height="32" Canvas.Left="10" Canvas.Top="75" Panel.ZIndex="100">
+                <Label x:Name="lbl_starinfo" Content="Star Information" Foreground="Black" FontSize="14" FontWeight="Bold"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Body Info Text -->
+            <Border x:Name="bdr_bodyinfo" Background="WhiteSmoke" CornerRadius="2" 
+                    Width="355" Height="32" Canvas.Left="10" Canvas.Top="75" Panel.ZIndex="50">
+                <Label x:Name="lbl_bodyinfo" Content="Body Value" Foreground="Black" FontSize="14" FontWeight="Bold"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Discovered -->
+            <Border x:Name="bdr_discovered" Background="WhiteSmoke" CornerRadius="2"
+                    Width="10" Height="32" Canvas.Left="370" Canvas.Top="75" Panel.ZIndex="50"
+                    HorizontalAlignment="Left" VerticalAlignment="Center">
+            </Border>
+
+            <!-- Mapped -->
+            <Border x:Name="bdr_mapped" Background="WhiteSmoke" CornerRadius="2"
+                    Width="10" Height="32" Canvas.Left="385" Canvas.Top="75" Panel.ZIndex="50"
+                    HorizontalAlignment="Left" VerticalAlignment="Center">
+            </Border>
+
+            <!-- Footfall -->
+            <Border x:Name="bdr_footfalled" Background="WhiteSmoke" CornerRadius="2"
+                    Width="10" Height="32" Canvas.Left="400" Canvas.Top="75" Panel.ZIndex="50"
+                    HorizontalAlignment="Left" VerticalAlignment="Center">
+            </Border>
+
+            <!-- Exobiology Info Text -->
+            <Border x:Name="bdr_exobiologyinfo" Background="WhiteSmoke" CornerRadius="2" 
+                    Width="400" Height="32" Canvas.Left="10" Canvas.Top="75" Panel.ZIndex="25">
+                <Label x:Name="lbl_exobiologyinfo" Content="Exobiology Information" Foreground="Black" FontSize="14" FontWeight="Bold"
+                    HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+        </Canvas>
+
+    </Grid>
+
+</local:Overlay>

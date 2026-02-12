@@ -1,0 +1,9 @@
+﻿Application Icon https://www.flaticon.com/free-icon/black-hole_3912550?related_id=3912505 
+Placeholder Body Icon https://www.flaticon.com/free-icon/death-star_2733054?related_id=2733066
+Earthlike Body Icon https://www.flaticon.com/free-icon/earth_5401361
+Gas Giant Body Icon https://www.flaticon.com/free-icon/jupiter_124609?related_id=124558
+Planet Body Icon https://www.flaticon.com/free-icon/planet_4657483?related_id=4658384
+Star Icon https://www.flaticon.com/free-icon/sun_2222384
+Exobiology Icon https://www.flaticon.com/free-icon/planet-earth_1598238
+Body Parameters https://forums.frontier.co.uk/threads/exploration-value-formulae.232000/
+Exobiology Parameters - Canonn Science Surface Biology https://docs.google.com/spreadsheets/d/15lqZtqJk7B2qUV5Jb4tlnst6i1B7pXlAUzQnacX64Kc/edit?gid=1173190043#gid=1173190043

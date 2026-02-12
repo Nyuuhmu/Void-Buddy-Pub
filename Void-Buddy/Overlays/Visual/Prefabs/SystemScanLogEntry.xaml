@@ -1,0 +1,54 @@
+﻿<UserControl x:Class="Void_Buddy.Overlays.Visual.Prefabs.SystemScanLogEntry"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Void_Buddy.Overlays.Visual.Prefabs"
+             mc:Ignorable="d" 
+             d:DesignHeight="37" d:DesignWidth="400">
+
+    <UserControl.Resources>
+        <FontFamily x:Key="CenturyGothic">/Resources/Fonts/#Century Gothic</FontFamily>
+
+        <Style TargetType="Label">
+            <Setter Property="FontFamily" Value="{StaticResource CenturyGothic}"/>
+        </Style>
+
+        <ScaleTransform x:Key="WindowScaleTransform" ScaleX="1" ScaleY="1"/>
+    </UserControl.Resources>
+
+    <Grid>
+        <Canvas x:Name="Content" Height="38">
+
+            <!-- Body Image -->
+            <Image x:Name="img_body" Source="/Resources/Images/Bodies/placeholderbody.png" Width="32" Canvas.Left="10"/>
+
+            <!-- Body Name -->
+            <Border Width="215" Height="30" Canvas.Left="47" Canvas.Top="1">
+                <TextBlock x:Name="txt_bodyname" Text="Body Name" Foreground="WhiteSmoke" 
+                       FontSize="14" TextWrapping="Wrap" VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Body Information -->
+            <Border x:Name="bdr_bodyinfo" Background="WhiteSmoke" CornerRadius="2"
+                    Width="90" Height="32" Canvas.Left="260">
+                <Label x:Name="lbl_bodyinfo" Content="Body Value" Foreground="Black" 
+                       FontSize="12" FontWeight="Bold" 
+                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+
+            <!-- Discovered -->
+            <Border x:Name="bdr_discovered" Background="WhiteSmoke" CornerRadius="2"
+                    Width="10" Height="32" Canvas.Left="355" />
+
+            <!-- Mapped -->
+            <Border x:Name="bdr_mapped" Background="WhiteSmoke" CornerRadius="2"
+                    Width="10" Height="32" Canvas.Left="370" />
+
+            <!-- Footfalled -->
+            <Border x:Name="bdr_footfalled" Background="WhiteSmoke" CornerRadius="2"
+                    Width="10" Height="32" Canvas.Left="385" />
+
+        </Canvas>
+    </Grid>
+</UserControl>

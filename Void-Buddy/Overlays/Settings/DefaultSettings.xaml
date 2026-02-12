@@ -1,0 +1,110 @@
+﻿<local:SettingsBase x:Class="Void_Buddy.Overlays.Settings.DefaultSettings"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Void_Buddy.Overlays.Settings"
+             xmlns:internals="clr-namespace:Void_Buddy.Internals"
+             mc:Ignorable="d" 
+             d:DesignHeight="680" d:DesignWidth="320">
+
+    <UserControl.Resources>
+        <Style TargetType="{x:Type ToggleButton}" BasedOn="{StaticResource SlideToggleButtonStyle}"/>
+
+        <FontFamily x:Key="CenturyGothic">/Resources/Fonts/#Century Gothic</FontFamily>
+        
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="{StaticResource CenturyGothic}"/>
+        </Style>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="FontFamily" Value="{StaticResource CenturyGothic}"/>
+            <Setter Property="Margin" Value="5, 5, 5, 5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Background="White">
+
+        <StackPanel>
+            <Label Content="Welcome to Void Buddy!" FontSize="18"/>
+            
+            <Separator Height="10" Background="Transparent"/>
+
+            <TextBlock Text="How to open an overlay?" FontWeight="Bold"/>
+            <TextBlock Text="On the left side, click on the slider toggle button next to the overlay name."
+                       Margin="10, 5, 10, 5"/>
+
+            <TextBlock Text="How can I change the settings of an overlay?" FontWeight="Bold"/>
+            <TextBlock Text="On the left side, click on the name of the overlay itself and the settings will be displayed."
+                       Margin="10, 5, 10, 5"/>
+
+            <TextBlock Text="How can I move an overlay?" FontWeight="Bold"/>
+            <TextBlock Text="All overlays as uninteractable and click-through by default so that they don't interfere with anything else."
+                       Margin="10, 5, 10, 5"/>
+            <TextBlock Text="To be able to move them around, unlock all overlays first. They will display a purple box which can be moved anywhere you'd like. To save their position on screen and to make them uninteractable again, lock them the same way you've unlocked them."
+                       Margin="10, 0, 10, 5"/>
+
+            <TextBlock Text="How do I read the overlays?" FontWeight="Bold"/>
+            <TextBlock Text="This graphic explains the bar design that is used within each overlay."
+                       Margin="10, 5, 10, 5"/>
+            <Image Source="/Resources/Images/Previews/preview_general.png"
+                   Margin="10, 5, 10, 5"/>
+            <TextBlock Text="So in this image, the celestial object is already discovered, but not yet mapped, and unable to be landed on."
+                       Margin="10, 5, 10, 5"/>
+            
+            <TextBlock Text="I have another question or suggestion!" FontWeight="Bold"/>
+            <TextBlock Margin="10, 5, 10, 5">
+                Feel free to join the 
+                <Hyperlink NavigateUri="https://discord.gg/Ndv9eqTQ53" RequestNavigate="Hyperlink_RequestNavigate_Discord" Foreground="SlateGray"> Void Buddy Discord Server</Hyperlink>
+                for any further support or suggestions!
+            </TextBlock>
+
+            <TextBlock Text="Thank you for using Void Buddy! o7"/>
+
+            <Separator Height="10" Background="Black" Margin="10"/>
+
+            <!-- Title -->
+            <StackPanel Visibility="Hidden">
+                <Label Content="General Settings" FontSize="18" 
+                       Grid.Row="0" VerticalContentAlignment="Center"/>
+
+                <!--
+                <Label Content="Settings apply the next time you start Void Buddy" FontSize="10" Foreground="Gray"
+                       Grid.Row="0" Margin="0, -5, 0, 0"/>
+                -->
+            </StackPanel>
+
+            <!-- Settings Content -->
+            <ScrollViewer Visibility="Hidden"
+                Grid.Row="1" VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Background="White">
+
+                    <!-- Show Debug (Hidden) -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Width="320" Margin="0, 5, 0, 5"
+                                Visibility="Collapsed">
+                        <ToggleButton x:Name="btn_showdebug" Click="HandleToggleButtonClick_ShowDebug" Width="38" Margin="5, 0, 10, 0" IsThreeState="False"/>
+                        <Label Content="Debug Console Output"/>
+                    </StackPanel>
+
+                    <!-- Logfile Location -->
+                    <StackPanel HorizontalAlignment="Left" Width="320" Margin="0, 5, 0, 5">
+                        <Label Content="Elite Dangerous Logfile Location"/>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Border Width="225" Background="#f0f0f0" CornerRadius="3" Margin="5, 0, 5, 0">
+                                <TextBox x:Name="tex_logfilelocation" Width="auto" Padding="5" BorderThickness="0" Background="Transparent" IsReadOnly="true"/>
+                            </Border>
+                            <Button x:Name="btn_logfilelocationsearch" Content="Search" Width="80"
+                                    Click="LogfileLocationSearchButton_Click"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+
+        </StackPanel>
+
+    </Grid>
+</local:SettingsBase>
